@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>클로드 창 열기</title>
+<style>body{font-family:-apple-system,sans-serif;background:#fff;color:#222;max-width:480px;margin:40px auto;padding:0 16px}a{color:#2563eb}</style></head>
+<body><p id="m">클로드 앱으로 넘어가는 중…</p>
+<script>
+var s=new URLSearchParams(location.search).get('s')||'';
+// 클로드 앱 창 번호 모양(local_ + UUID)만 받는다 — 다른 곳으로 넘기지 않게
+if(/^local_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(s)){
+  var u='claude://claude.ai/epitaxy/'+s;
+  location.href=u;
+  document.getElementById('m').innerHTML='안 넘어가면 <a href="'+u+'">여기를 누르세요</a>. (맥의 클로드 앱에서만 열립니다)';
+}else{document.getElementById('m').textContent='창 번호가 올바르지 않습니다.';}
+</script></body></html>
